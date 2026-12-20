@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>FRAME — Photography Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">FRAME<span>.</span></a>
+
+  <nav>
+    <button class="nav-link active" data-view="gallery">Explore</button>
+    <button class="nav-link" data-view="dashboard">Dashboard</button>
+    <button class="nav-link" data-view="manage">Manage</button>
+  </nav>
+
+  <span class="nav-label">VISUAL ARCHIVE — 2026</span>
+</header>
+
+<main>
+
+  <!-- EXPLORE GALLERY -->
+  <section id="galleryView" class="view active">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">A COLLECTION OF MOMENTS</p>
+        <h1>Life, framed<br><em>beautifully.</em></h1>
+        <p class="hero-description">
+          Exploring the world through light, perspective and emotion.
+          Every photograph tells a different story.
+        </p>
+        <a href="#publicGallery" class="explore-btn">
+          EXPLORE GALLERY <span>↗</span>
+        </a>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200" alt="Mountain landscape">
+        <span class="image-tag">01 / THE JOURNEY</span>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="publicGallery">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURATED COLLECTION</p>
+          <h2>Visual <em>stories.</em></h2>
+        </div>
+        <span class="photo-count" id="photoCount">0 PHOTOGRAPHS</span>
+      </div>
+
+      <div class="gallery-controls">
+        <div class="filters" id="publicFilters">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="nature">Nature</button>
+          <button class="filter-btn" data-category="architecture">Architecture</button>
+          <button class="filter-btn" data-category="travel">Travel</button>
+          <button class="filter-btn" data-category="urban">Urban</button>
+        </div>
+
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="publicSearch" type="search" placeholder="Search photographs...">
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="publicGrid"></div>
+      <p class="gallery-footer">END OF COLLECTION — KEEP EXPLORING.</p>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">BEHIND THE LENS</p>
+      <h2>Not just pictures.<br><em>Perspectives.</em></h2>
+      <p>
+        FRAME is a visual archive dedicated to the beauty of everyday life,
+        architecture, nature and the stories hidden in ordinary moments.
+      </p>
+    </section>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboardView" class="view page-section">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">YOUR CREATIVE SPACE</p>
+        <h1>Overview<span>.</span></h1>
+        <p class="muted">Your photography collection at a glance.</p>
+      </div>
+      <button class="primary-btn" data-go="manage">+ Add photographs</button>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>Total photographs</span>
+        <strong id="totalStat">0</strong>
+        <small>In your collection</small>
+      </article>
+      <article class="stat-card">
+        <span>Published</span>
+        <strong id="publishedStat">0</strong>
+        <small>Visible in gallery</small>
+      </article>
+      <article class="stat-card">
+        <span>Favorites</span>
+        <strong id="favoriteStat">0</strong>
+        <small>Saved photographs</small>
+      </article>
+      <article class="stat-card">
+        <span>Collections</span>
+        <strong id="collectionStat">0</strong>
+        <small>Unique albums</small>
+      </article>
+    </div>
+
+    <div class="dashboard-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <h3>Category breakdown</h3>
+          <span>COLLECTION</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <h3>Recent photographs</h3>
+          <button class="text-btn" data-go="manage">View all ↗</button>
+        </div>
+        <div id="recentPhotos" class="recent-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PHOTO MANAGEMENT -->
+  <section id="manageView" class="view page-section">
+    <div class="page-heading">
+      <div>
+        <p class="eyebrow">CONTROL YOUR COLLECTION</p>
+        <h1>Photo <em>studio.</em></h1>
+        <p class="muted">Upload and organize your visual stories.</p>
+      </div>
+      <button class="primary-btn" id="exportBtn">↓ Export CSV</button>
+    </div>
+
+    <div class="upload-panel">
+      <div class="upload-icon">＋</div>
+      <h2>Add new photographs</h2>
+      <p>Choose images from your device. JPG, PNG, WEBP supported.</p>
+      <label class="primary-btn upload-label">
+        Select photographs
+        <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+      </label>
+      <small id="uploadStatus">Your photographs are stored in this browser.</small>
+    </div>
+
+    <div class="manage-toolbar">
+      <div>
+        <h2>Your collection</h2>
+        <p class="muted" id="manageCount">0 photographs</p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" id="manageSearch" placeholder="Search your collection...">
+      </div>
+    </div>
+
+    <div class="manage-filters">
+      <button class="filter-btn active" data-manage-filter="all">All</button>
+      <button class="filter-btn" data-manage-filter="published">Published</button>
+      <button class="filter-btn" data-manage-filter="draft">Drafts</button>
+      <button class="filter-btn" data-manage-filter="favorites">Favorites</button>
+    </div>
+
+    <div id="manageGrid" class="manage-grid"></div>
+  </section>
+
+</main>
+
+<footer>
+  <a href="#" class="logo">FRAME<span>.</span></a>
+  <p>© 2026 FRAME STUDIO. ALL RIGHTS RESERVED.</p>
+  <span>MADE TO BE SEEN.</span>
+</footer>
+
+<!-- PHOTO VIEWER -->
+<div class="lightbox" id="lightbox">
+  <button class="close-lightbox" id="closeLightbox">×</button>
+  <button class="lightbox-prev" id="prevImage">←</button>
+
+  <div class="lightbox-content">
+    <img src="" alt="Selected photograph" id="lightboxImage">
+    <div class="lightbox-info">
+      <div>
+        <h3 id="lightboxTitle"></h3>
+        <span id="lightboxCategory"></span>
+      </div>
+      <div class="lightbox-actions">
+        <button class="action-btn" id="lightboxEdit">✦ Edit photo</button>
+        <button class="primary-btn" id="lightboxDownload">↓ Download</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="lightbox-next" id="nextImage">→</button>
+</div>
+
+<!-- EDIT DETAILS MODAL -->
+<div class="modal-backdrop" id="editModal">
+  <form class="edit-modal" id="editForm">
+    <div class="modal-heading">
+      <h2>Edit photograph details</h2>
+      <button type="button" id="cancelEdit" class="modal-close">×</button>
+    </div>
+
+    <input type="hidden" id="editId">
+
+    <label for="editTitle">Photograph title</label>
+    <input id="editTitle" maxlength="60" required>
+
+    <label for="editCategory">Category</label>
+    <select id="editCategory">
+      <option value="nature">Nature</option>
+      <option value="architecture">Architecture</option>
+      <option value="travel">Travel</option>
+      <option value="urban">Urban</option>
+    </select>
+
+    <label for="editCollection">Collection / album</label>
+    <input id="editCollection" maxlength="40" placeholder="e.g. Goa Trip">
+
+    <label class="publish-toggle">
+      <input type="checkbox" id="editPublished">
+      Publish in public gallery
+    </label>
+
+    <button type="submit" class="primary-btn full-btn">Save changes</button>
+  </form>
+</div>
+
+<!-- FRAME CREATIVE EDITOR -->
+<div class="editor-backdrop" id="photoEditor">
+
+  <div class="editor-window">
+
+    <div class="editor-header">
+      <div>
+        <p class="eyebrow">FRAME CREATIVE SUITE</p>
+        <h2>Photo <em>editor.</em></h2>
+      </div>
+
+      <button class="modal-close" id="closeEditor">×</button>
+    </div>
+
+    <div class="editor-layout">
+
+      <!-- IMAGE PREVIEW -->
+      <section class="editor-preview-section">
+
+        <div class="preview-toolbar">
+          <span id="editorImageName">UNTITLED PHOTOGRAPH</span>
+          <button class="action-btn" id="compareBtn">◉ Before / After</button>
+        </div>
+
+        <div class="editor-canvas-wrap" id="editorCanvasWrap">
+          <canvas id="editorCanvas"></canvas>
+        </div>
+
+        <p class="editor-hint" id="editorHint">
+          Adjust your photograph and preview your changes in real time.
+        </p>
+
+      </section>
+
+      <!-- EDITING CONTROLS -->
+      <aside class="editor-controls">
+
+        <!-- TRANSFORM + MANUAL CROP -->
+        <div class="editor-control-group">
+          <h3>Transform</h3>
+
+          <div class="transform-buttons">
+            <button class="action-btn" id="rotateLeft">↶ Rotate</button>
+            <button class="action-btn" id="rotateRight">↷ Rotate</button>
+          </div>
+
+          <label for="cropRatio">Crop ratio</label>
+          <select id="cropRatio">
+            <option value="original">Original</option>
+            <option value="1:1">Square 1:1</option>
+            <option value="4:5">Portrait 4:5</option>
+            <option value="3:2">Landscape 3:2</option>
+            <option value="16:9">Widescreen 16:9</option>
+            <option value="free">Free selection</option>
+          </select>
+
+          <div class="slider-heading">
+            <label for="editorZoom">Crop zoom</label>
+            <span id="zoomValue">100%</span>
+          </div>
+          <input type="range" id="editorZoom" min="100" max="200" value="100">
+
+          <!-- MANUAL CROP PANEL -->
+          <div class="manual-crop-panel">
+
+            <div class="manual-crop-heading">
+              <h4>Manual crop</h4>
+              <span class="crop-status" id="cropStatus">OFF</span>
+            </div>
+
+            <p class="manual-crop-description">
+              Select and adjust the exact area you want to keep.
+            </p>
+
+            <div class="manual-crop-actions">
+              <button type="button" class="action-btn" id="startManualCrop">
+                ✂ Start crop
+              </button>
+
+              <button type="button" class="action-btn" id="applyManualCrop">
+                Apply crop
+              </button>
+
+              <button type="button" class="action-btn" id="cancelManualCrop">
+                Cancel
+              </button>
+            </div>
+
+            <small id="cropDimensions">No crop selected</small>
+
+          </div>
+        </div>
+
+        <!-- ADJUSTMENTS -->
+        <div class="editor-control-group">
+          <h3>Adjustments</h3>
+
+          <div class="slider-heading">
+            <label for="brightness">Brightness</label>
+            <span id="brightnessValue">100</span>
+          </div>
+          <input type="range" id="brightness" min="0" max="200" value="100">
+
+          <div class="slider-heading">
+            <label for="contrast">Contrast</label>
+            <span id="contrastValue">100</span>
+          </div>
+          <input type="range" id="contrast" min="0" max="200" value="100">
+
+          <div class="slider-heading">
+            <label for="saturation">Saturation</label>
+            <span id="saturationValue">100</span>
+          </div>
+          <input type="range" id="saturation" min="0" max="200" value="100">
+
+          <div class="slider-heading">
+            <label for="temperature">Temperature</label>
+            <span id="temperatureValue">0</span>
+          </div>
+          <input type="range" id="temperature" min="-50" max="50" value="0">
+        </div>
+
+        <!-- CREATIVE PRESETS -->
+        <div class="editor-control-group">
+          <h3>Creative presets</h3>
+
+          <div class="preset-grid">
+            <button class="preset-btn active" data-preset="original">Original</button>
+            <button class="preset-btn" data-preset="cinematic">Cinematic</button>
+            <button class="preset-btn" data-preset="vintage">Vintage</button>
+            <button class="preset-btn" data-preset="mono">B&W</button>
+            <button class="preset-btn" data-preset="warm">Warm</button>
+            <button class="preset-btn" data-preset="cool">Cool</button>
+          </div>
+        </div>
+
+        <!-- RESET -->
+        <div class="editor-control-group">
+          <button class="action-btn reset-btn" id="resetEditor">
+            ↺ Reset all adjustments
+          </button>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <!-- EDITOR FOOTER -->
+    <div class="editor-footer">
+      <p>YOUR ORIGINAL PHOTOGRAPH WILL REMAIN UNCHANGED.</p>
+
+      <div>
+        <button class="action-btn" id="cancelEditor">Cancel</button>
+        <button class="primary-btn" id="saveEditedPhoto">Save edited copy ↗</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

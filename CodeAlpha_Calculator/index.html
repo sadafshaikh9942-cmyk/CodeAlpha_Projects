@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <title>Calculator | CodeAlpha</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="glow glow-one"></div>
+  <div class="glow glow-two"></div>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>CALCULATOR<span>.</span></h1>
+          <p>SMART & SIMPLE</p>
+        </div>
+      </div>
+      <span class="version">VERSION 1.0</span>
+    </header>
+
+    <section class="calculator">
+
+      <div class="calculator-title">
+        <div>
+          <span class="eyebrow">EVERYDAY MATHEMATICS</span>
+          <h2>Calculator</h2>
+        </div>
+        <div class="status-dot"></div>
+      </div>
+
+      <div class="display">
+        <div class="display-label">DISPLAY</div>
+        <div id="previous" class="previous"></div>
+        <div id="current" class="current">0</div>
+      </div>
+
+      <div class="keypad">
+
+        <button class="key clear" data-action="clear">AC</button>
+        <button class="key utility" data-action="delete">DEL</button>
+        <button class="key utility" data-action="percent">%</button>
+        <button class="key operator" data-operator="/">÷</button>
+
+        <button class="key number" data-number="7">7</button>
+        <button class="key number" data-number="8">8</button>
+        <button class="key number" data-number="9">9</button>
+        <button class="key operator" data-operator="*">×</button>
+
+        <button class="key number" data-number="4">4</button>
+        <button class="key number" data-number="5">5</button>
+        <button class="key number" data-number="6">6</button>
+        <button class="key operator" data-operator="-">−</button>
+
+        <button class="key number" data-number="1">1</button>
+        <button class="key number" data-number="2">2</button>
+        <button class="key number" data-number="3">3</button>
+        <button class="key operator" data-operator="+">+</button>
+
+        <button class="key utility" data-action="sign">±</button>
+        <button class="key number" data-number="0">0</button>
+        <button class="key number" data-action="decimal">.</button>
+        <button class="key equals" data-action="calculate">=</button>
+
+      </div>
+
+      <footer class="calculator-footer">
+        <span>PRECISION IN EVERY CLICK</span>
+        <span>✦</span>
+      </footer>
+
+    </section>
+
+    <footer class="page-footer">
+      DESIGNED & DEVELOPED BY YOU
+      <span>© 2026</span>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
