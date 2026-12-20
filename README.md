@@ -1,98 +1,43 @@
-\# CodeAlpha Projects
+# CodeAlpha Projects 🚀
 
+A collection of web development projects created during my **CodeAlpha Internship**.
 
+## 🌐 Live Projects
 
-A collection of projects developed as part of my \*\*CodeAlpha Internship\*\*.
+| Project | Live Demo | Source Code |
+|---|---|---|
+| Calculator | [View Live](https://sadafshaikh9942-cmyk.github.io/CodeAlpha_Projects/CodeAlpha_Calculator/) | [View Code](./CodeAlpha_Calculator/) |
+| Image Gallery | [View Live](https://sadafshaikh9942-cmyk.github.io/CodeAlpha_Projects/CodeAlpha_ImageGallery/) | [View Code](./CodeAlpha_ImageGallery/) |
+| Portfolio | [View Live](https://sadafshaikh9942-cmyk.github.io/CodeAlpha_Projects/CodeAlpha_Portfolio/) | [View Code](./CodeAlpha_Portfolio/) |
+| Music Player | [View Live](https://sadafshaikh9942-cmyk.github.io/CodeAlpha_Projects/CodeAplha_MusicPlayer/) | [View Code](./CodeAplha_MusicPlayer/) |
 
+## 🛠️ Technologies Used
 
+- HTML5
+- CSS3
+- JavaScript
+- Git and GitHub
+- GitHub Pages
 
-This repository contains my frontend development projects, demonstrating my skills in HTML, CSS, JavaScript, responsive design, and interactive web development.
-
-
-
-\## Projects
-
-
-
-\### 1. CodeAlpha Calculator
-
-A simple and interactive calculator built using HTML, CSS, and JavaScript.
-
-
-
-\### 2. CodeAlpha Image Gallery
-
-An image gallery project featuring an organised visual layout and interactive elements.
-
-
-
-\### 3. CodeAlpha Portfolio
-
-A personal portfolio website showcasing my work, skills, and projects.
-
-
-
-\### 4. CodeAlpha Music Player
-
-A web-based music player with an interactive interface.
-
-
-
-\## Technologies Used
-
-
-
-\- HTML5
-
-\- CSS3
-
-\- JavaScript
-
-\- Responsive Web Design
-
-
-
-\## Repository Structure
-
-
+## 📁 Repository Structure
 
 ```text
-
-CodeAlpha\_Projects/
-
-├── CodeAlpha\_Calculator/
-
-├── CodeAlpha\_ImageGallery/
-
-├── CodeAlpha\_Portfolio/
-
-├── CodeAplha\_MusicPlayer/
-
+CodeAlpha_Projects/
+├── CodeAlpha_Calculator/
+├── CodeAlpha_ImageGallery/
+├── CodeAlpha_Portfolio/
+├── CodeAplha_MusicPlayer/
 └── README.md
-
 ```
 
+## 👨‍💻 About Me
 
-
-\## About Me
-
-
-
-\*\*Sadaf Shaikh\*\*
-
-
+**Sadaf Shaikh**
 
 Frontend Developer | Creative Editor | Digital Creator
 
+[GitHub Profile](https://github.com/sadafshaikh9942-cmyk)
 
+---
 
-GitHub: https://github.com/sadafshaikh9942-cmyk
-
-
-
-\---
-
-
-
-\*Developed with dedication as part of my CodeAlpha Internship.\*
-
+Developed as part of my CodeAlpha Internship.
